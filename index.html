@@ -12,6 +12,7 @@
   if (!page || !cover) return;
 
   var armed = false;
+  var armTimer = null;
   var orientationBase = null;
   var motionBase = null;
   var orientationThreshold = 2.0;  // degrees of phone tilt
@@ -30,11 +31,21 @@
 
   function updateArmedState() {
     var showing = coverIsShowing();
-    if (showing && !armed) {
-      armed = true;
-      orientationBase = null;
-      motionBase = null;
-    } else if (!showing && armed) {
+    if (showing && !armed && !armTimer) {
+      // Ignore movement caused by swiping out of the app. Start listening
+      // for deliberate movement only after the cover has been visible for 1s.
+      armTimer = window.setTimeout(function () {
+        armTimer = null;
+        if (!coverIsShowing()) return;
+        armed = true;
+        orientationBase = null;
+        motionBase = null;
+      }, 1000);
+    } else if (!showing) {
+      if (armTimer) {
+        window.clearTimeout(armTimer);
+        armTimer = null;
+      }
       armed = false;
       orientationBase = null;
       motionBase = null;
