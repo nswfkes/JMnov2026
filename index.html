@@ -15,8 +15,8 @@
   var armTimer = null;
   var orientationBase = null;
   var motionBase = null;
-  var orientationThreshold = 2.0;  // degrees of phone tilt
-  var accelerationThreshold = 0.75; // movement fallback
+  var orientationThreshold = 5.0;  // degrees of phone tilt (less sensitive)
+  var accelerationThreshold = 1.8; // movement fallback (less sensitive)
 
   function licencePageActive() {
     return page.classList.contains('active');
